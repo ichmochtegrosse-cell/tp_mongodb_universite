@@ -1,0 +1,99 @@
+# ============================================================
+#  TP MongoDB — Gestion d'une Université
+#  Fichier des prérequis et dépendances
+#  Environnement : macOS Intel i5 / VS Code
+# ============================================================
+
+# ────────────────────────────────────────────────────────────
+#  STACK PRINCIPALE
+# ────────────────────────────────────────────────────────────
+
+# MongoDB Community Edition
+mongodb-community == 7.0
+# Installation : brew install mongodb-community@7.0
+
+# MongoDB Shell (mongosh)
+mongosh >= 2.0.0
+# Installation : brew install mongosh  (inclus avec mongodb-community)
+
+# ────────────────────────────────────────────────────────────
+#  OUTILS MACOS (Homebrew)
+# ────────────────────────────────────────────────────────────
+
+# Homebrew (gestionnaire de paquets macOS)
+# /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# ────────────────────────────────────────────────────────────
+#  EXTENSIONS VS CODE RECOMMANDÉES
+# ────────────────────────────────────────────────────────────
+# Installer via : code --install-extension <id>
+
+# MongoDB for VS Code (IntelliSense, explorateur de collections)
+# ID : mongodb.mongodb-vscode
+# Commande : code --install-extension mongodb.mongodb-vscode
+
+# Better Comments (colorisation des commentaires)
+# ID : aaron-bond.better-comments
+# Commande : code --install-extension aaron-bond.better-comments
+
+# Prettier (formatage du code)
+# ID : esbenp.prettier-vscode
+# Commande : code --install-extension esbenp.prettier-vscode
+
+# GitLens (gestion Git avancée)
+# ID : eamodio.gitlens
+# Commande : code --install-extension eamodio.gitlens
+
+# ────────────────────────────────────────────────────────────
+#  COMMANDES D'INSTALLATION COMPLÈTE (macOS Intel i5)
+# ────────────────────────────────────────────────────────────
+
+# 1. Installer Homebrew
+# /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2. Installer MongoDB
+# brew tap mongodb/brew
+# brew install mongodb-community@7.0
+
+# 3. Démarrer MongoDB
+# brew services start mongodb-community@7.0
+
+# 4. Vérifier le statut
+# brew services list | grep mongodb
+# mongod --version
+# mongosh --version
+
+# 5. Initialiser la base de données
+# mongosh universite scripts/init_db.js
+
+# 6. Exécuter les requêtes
+# mongosh universite scripts/queries.js
+
+# ────────────────────────────────────────────────────────────
+#  FICHIERS DE CONFIGURATION MONGODB
+# ────────────────────────────────────────────────────────────
+
+# Fichier de config par défaut macOS Homebrew :
+# /usr/local/etc/mongod.conf  (Intel)
+# /opt/homebrew/etc/mongod.conf  (Apple Silicon)
+
+# Logs :
+# /usr/local/var/log/mongodb/  (Intel)
+
+# Données :
+# /usr/local/var/mongodb/  (Intel)
+
+# ────────────────────────────────────────────────────────────
+#  COMPATIBILITÉ
+# ────────────────────────────────────────────────────────────
+# OS               : macOS 11+ (Intel i5)
+# MongoDB          : 7.0.x
+# mongosh          : 2.x
+# Node.js (optionnel) : 18+ (pour scripts Node si besoin)
+# Python (optionnel)  : 3.9+ (pour PyMongo si besoin)
+
+# Driver PyMongo (optionnel, pour scripts Python)
+# pip install pymongo==4.6.3
+
+# Driver Node.js (optionnel, pour scripts Node.js)
+# npm install mongodb@6.5.0
